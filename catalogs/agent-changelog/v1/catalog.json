@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devcentr.org/a2ui/catalogs/agent-changelog/v1/catalog.json",
+  "protocolVersion": "1.0",
+  "title": "A2UI Agent Changelog Catalog",
+  "description": "Domain catalog for rendering multi-agent master changelogs, hierarchical topic timelines, commit/diff provenance, and unviewed analytics in A2UI v1.0 surfaces.",
+  "catalogId": "https://devcentr.org/a2ui/catalogs/agent-changelog/v1/catalog.json",
+  "components": {
+    "MetricCard": {
+      "type": "object",
+      "description": "Single KPI metric card with optional delta, trend, subtitle, and drill-down action.",
+      "properties": {
+        "component": { "const": "MetricCard" },
+        "label": { "type": "string" },
+        "value": { "type": ["string", "number"] },
+        "delta": { "type": "string" },
+        "trend": { "enum": ["up", "down", "neutral"] },
+        "subtitle": { "type": "string" },
+        "accent": { "enum": ["default", "positive", "warning", "muted"] },
+        "action": { "type": "object" }
+      },
+      "required": ["component", "label", "value"]
+    },
+    "ActivityBarChart": {
+      "type": "object",
+      "description": "Declarative SVG bar chart showing time-series entries and commits.",
+      "properties": {
+        "component": { "const": "ActivityBarChart" },
+        "title": { "type": "string" },
+        "series": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "date": { "type": "string" },
+              "entries": { "type": "number" },
+              "commits": { "type": "number" },
+              "unviewed": { "type": "number" }
+            },
+            "required": ["date", "entries"]
+          }
+        },
+        "height": { "type": "number" },
+        "action": { "type": "object" }
+      },
+      "required": ["component", "series"]
+    },
+    "SparklineChart": {
+      "type": "object",
+      "description": "Compact inline SVG sparkline for trend visualization.",
+      "properties": {
+        "component": { "const": "SparklineChart" },
+        "values": { "type": "array", "items": { "type": "number" } },
+        "label": { "type": "string" },
+        "height": { "type": "number" }
+      },
+      "required": ["component", "values"]
+    },
+    "BreakdownChart": {
+      "type": "object",
+      "description": "Horizontal proportional breakdown bars across scopes, projects, harnesses, or machines.",
+      "properties": {
+        "component": { "const": "BreakdownChart" },
+        "title": { "type": "string" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": { "type": "string" },
+              "value": { "type": "number" },
+              "unviewed": { "type": "number" },
+              "key": { "type": "string" }
+            },
+            "required": ["label", "value"]
+          }
+        },
+        "action": { "type": "object" }
+      },
+      "required": ["component", "items"]
+    },
+    "TimelineEntry": {
+      "type": "object",
+      "description": "Deduplicated agent changelog entry card with topic path, secondary links, provenance badges, commits, diff summary, optional nested A2UI surface, and interactive actions.",
+      "properties": {
+        "component": { "const": "TimelineEntry" },
+        "entryHash": { "type": "string" },
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "bodyMarkdown": { "type": "string" },
+        "primaryTopic": { "type": "string" },
+        "alsoIn": { "type": "array", "items": { "type": "string" } },
+        "harness": { "type": "string" },
+        "model": { "type": "string" },
+        "machine": { "type": "string" },
+        "storeBadges": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string" },
+        "viewed": { "type": "boolean" },
+        "commits": { "type": "array", "items": { "type": "object" } },
+        "diffStats": { "type": "object" },
+        "nestedSurface": { "type": "object" },
+        "actions": { "type": "array", "items": { "type": "object" } }
+      },
+      "required": ["component", "entryHash", "title", "primaryTopic"]
+    },
+    "DiffStat": {
+      "type": "object",
+      "description": "Compact files changed / additions / deletions indicator.",
+      "properties": {
+        "component": { "const": "DiffStat" },
+        "filesChanged": { "type": "number" },
+        "additions": { "type": "number" },
+        "deletions": { "type": "number" }
+      },
+      "required": ["component", "filesChanged", "additions", "deletions"]
+    },
+    "CommitPill": {
+      "type": "object",
+      "description": "Compact git commit badge with short SHA, repository, message, and optional link.",
+      "properties": {
+        "component": { "const": "CommitPill" },
+        "sha": { "type": "string" },
+        "repo": { "type": "string" },
+        "message": { "type": "string" },
+        "url": { "type": "string" },
+        "filesChanged": { "type": "number" },
+        "additions": { "type": "number" },
+        "deletions": { "type": "number" }
+      },
+      "required": ["component", "sha", "repo"]
+    },
+    "TopicBreadcrumb": {
+      "type": "object",
+      "description": "Interactive breadcrumb showing the active hierarchical path, concretization status, and lens.",
+      "properties": {
+        "component": { "const": "TopicBreadcrumb" },
+        "path": { "type": "string" },
+        "status": { "enum": ["emerging", "concreted"] },
+        "lens": { "enum": ["topic", "harness", "machine"] },
+        "action": { "type": "object" }
+      },
+      "required": ["component", "path"]
+    },
+    "HierarchyTree": {
+      "type": "object",
+      "description": "Hierarchical topic/harness/machine navigation tree with unviewed badges.",
+      "properties": {
+        "component": { "const": "HierarchyTree" },
+        "nodes": { "type": "array", "items": { "type": "object" } },
+        "selectedPath": { "type": "string" },
+        "lens": { "enum": ["topic", "harness", "machine"] },
+        "action": { "type": "object" }
+      },
+      "required": ["component", "nodes"]
+    },
+    "BadgeStrip": {
+      "type": "object",
+      "description": "Row of restrained metadata badges for harness, model, machine, store level, or status.",
+      "properties": {
+        "component": { "const": "BadgeStrip" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": { "type": "string" },
+              "tone": { "enum": ["default", "muted", "positive", "warning", "error"] },
+              "kind": { "type": "string" }
+            },
+            "required": ["label"]
+          }
+        }
+      },
+      "required": ["component", "items"]
+    },
+    "CodeBlock": {
+      "type": "object",
+      "description": "Monospaced code or JSON snippet block with optional filename header.",
+      "properties": {
+        "component": { "const": "CodeBlock" },
+        "language": { "type": "string" },
+        "code": { "type": "string" },
+        "filename": { "type": "string" }
+      },
+      "required": ["component", "code"]
+    },
+    "StatusBanner": {
+      "type": "object",
+      "description": "Inline status, informational, or empty-state callout with optional action button.",
+      "properties": {
+        "component": { "const": "StatusBanner" },
+        "tone": { "enum": ["info", "success", "warning", "error", "neutral"] },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "action": { "type": "object" }
+      },
+      "required": ["component", "message"]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        { "$ref": "#/components/MetricCard" },
+        { "$ref": "#/components/ActivityBarChart" },
+        { "$ref": "#/components/SparklineChart" },
+        { "$ref": "#/components/BreakdownChart" },
+        { "$ref": "#/components/TimelineEntry" },
+        { "$ref": "#/components/DiffStat" },
+        { "$ref": "#/components/CommitPill" },
+        { "$ref": "#/components/TopicBreadcrumb" },
+        { "$ref": "#/components/HierarchyTree" },
+        { "$ref": "#/components/BadgeStrip" },
+        { "$ref": "#/components/CodeBlock" },
+        { "$ref": "#/components/StatusBanner" }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}
