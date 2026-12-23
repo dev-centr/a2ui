@@ -103,7 +103,7 @@ export function renderChangelogComponent(
       return (
         <div
           role={clickable ? "button" : undefined}
-          tabIndex={clickable ? 0 : undefined}
+          tabindex={clickable ? 0 : undefined}
           onClick={() => clickable && trigger(ctx, def, def.action)}
           onKeyDown={(e) => {
             if (clickable && (e.key === "Enter" || e.key === " ")) {
